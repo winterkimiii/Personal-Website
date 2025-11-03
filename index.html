@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Website</title>
+
+  <!-- Fontawesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Show/hide sections */
+    section, header {
+      display: none;
+    }
+
+    .active-page {
+      display: block;
+    }
+
+    /* Navbar fix */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background-color: red;
+      border-bottom: 2px solid #ccc;
+      z-index: 999;
+    }
+
+    .navbar nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1000px;
+      margin: auto;
+      padding: 1.5rem 2rem;
+    }
+
+    .navbar nav ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .navbar nav ul a {
+      margin: 0 15px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    header {
+      padding-top: 50px;
+      min-height: 100vh;
+      background-color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ ALWAYS VISIBLE NAVIGATION BAR -->
+  <div class="navbar">
+    <nav>
+      <a href="#home" id="logo">My Website</a>
+      <ul>
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#project" class="nav-link">Project</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ✅ PAGE CONTENT -->
+  <main>
+    <!-- HOME PAGE -->
+    <header id="home" class="active-page">
+      <div class="header-content">
+        <div class="content-text">
+          <p><span class="text-primary">Hi There, I'm</span></p>
+          <h1>Kristine Kimberly</h1>
+          <p class="title">Frontend & Backend Web Developer</p>
+          <div class="social icons">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+          <a href="#about" class="btn-primary nav-link">About this Website</a>
+          <a href="#project" class="btn-secondary nav-link">View my work</a>
+        </div>
+        <img src="./images/kim.png" alt="Kristine Kimberly">
+      </div>
+    </header>
+
+    <!-- ABOUT PAGE -->
+    <section id="about">
+      <h2>About this Website</h2>
+      <div class="about-content">
+        <div class="card"><div class="info"><h3>Description</h3><p>This personal website is my final project.</p></div></div>
+        <div class="card"><div class="info"><h3>Technologies Used</h3><p>• HTML<br>• CSS</p></div></div>
+        <div class="card"><div class="info"><h3>Purpose</h3><p>Showcase creativity and skills with responsive design.</p></div></div>
+      </div>
+    </section>
+
+    <!-- PROJECT PAGE -->
+    <section id="project">
+      <h2><i class="fa-solid fa-laptop-code"></i> My <span class="text-primary">Projects</span></h2>
+      <div class="content">
+        <div class="project-card">
+          <div class="project-image"><img src="images/project1.0.png" /></div>
+          <div class="project-info"><p class="project-category">ATM System</p><strong class="project-title"><span>ATM</span><a href="#">More Details</a></strong></div>
+        </div>
+        <div class="project-card">
+          <div class="project-image"><img src="images/project2.png" /></div>
+          <div class="project-info"><p class="project-category">POS System</p><strong class="project-title"><span>POS</span><a href="#">More Details</a></strong></div>
+        </div>
+        <div class="project-card">
+          <div class="project-image"><img src="images/project3.png" /></div>
+          <div class="project-info"><p class="project-category">Enrollment System</p><strong class="project-title"><span>Enrollment</span><a href="#">More Details</a></strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact">
+      <div class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-wrapper">
+          <div class="contact-form">
+            <h3>Send us a message</h3>
+            <form>
+              <div class="form-group"><input type="text" placeholder="Your name"></div>
+              <div class="form-group"><input type="email" placeholder="Your email"></div>
+              <div class="form-group"><textarea placeholder="Your Message"></textarea></div>
+              <button type="submit">Submit</button>
+            </form>
+          </div>
+          <div class="contact-info">
+            <h3>Contact Info</h3>
+            <p><i class="fa-solid fa-phone"></i> +639 123 456 789</p>
+            <p><i class="fa-solid fa-envelope"></i> kristinekimberly.gallo@cvsu.edu.ph</p>
+            <p><i class="fa-solid fa-location-dot"></i> Bacoor City, Cavite</p>
+          </div>
+        </div>
+      </div>
+      <!-- FOOTER -->
+  <footer id="footer">
+    <p>&copy; 2025 | All rights reserved.</p>
+  </footer>
+    </section>
+  </main>
+
+  <!-- SCRIPT TO SWITCH PAGES -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const links = document.querySelectorAll(".nav-link");
+      const pages = document.querySelectorAll("main > section, main > header");
+
+      function showPage(id) {
+        pages.forEach((page) => page.classList.remove("active-page"));
+        const target = document.getElementById(id);
+        if (target) target.classList.add("active-page");
+      }
+
+      links.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const id = link.getAttribute("href").substring(1);
+          showPage(id);
+          history.pushState(null, "", "#" + id);
+        });
+      });
+
+      const initial = window.location.hash.slice(1) || "home";
+      showPage(initial);
+    });
+  </script>
+</body>
+</html>
